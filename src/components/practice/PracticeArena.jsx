@@ -14,7 +14,7 @@ import StreakFlame from '../gamification/StreakFlame';
 import BadgeModal from '../gamification/BadgeModal';
 import './PracticeArena.css';
 
-const QUESTIONS_PER_SESSION = 5;
+const QUESTIONS_PER_SESSION = 10;
 
 export default function PracticeArena({ onComplete, voiceEnabled = false }) {
   const { state, dispatch } = useProgress();
@@ -26,7 +26,6 @@ export default function PracticeArena({ onComplete, voiceEnabled = false }) {
   const [cheer, setCheer] = useState(null);
   const [pendingBadge, setPendingBadge] = useState(null);
   const [sessionCounts, setSessionCounts] = useState({ area: 0, perimeter: 0, composite: 0 });
-  const [hearts, setHearts] = useState(3);
 
   const { tier, usedSignatures } = state.practice;
   const rng = createSeededRandom(Date.now());
@@ -35,7 +34,6 @@ export default function PracticeArena({ onComplete, voiceEnabled = false }) {
     dispatch({ type: 'SET_TIER', tier: selectedTier });
     resetRNG();
     setQIndex(0);
-    setHearts(3);
     setSessionCounts({ area: 0, perimeter: 0, composite: 0 });
     setPhase('loading');
     // Small delay for UX
@@ -66,10 +64,6 @@ export default function PracticeArena({ onComplete, voiceEnabled = false }) {
 
     const newStreak = correct ? state.streak + 1 : 0;
     const xp = correct ? calculateXP(tier, newStreak) : 0;
-
-    if (!correct) {
-      setHearts(h => Math.max(0, h - 1));
-    }
 
     dispatch({ type: 'UPDATE_STREAK', correct });
     if (correct) dispatch({ type: 'AWARD_XP', amount: xp });
@@ -109,14 +103,9 @@ export default function PracticeArena({ onComplete, voiceEnabled = false }) {
 
   function handleNextQuestion() {
     setCheer(null);
-    if (hearts <= 0) {
-      setPhase('done');
-      return;
-    }
     const nextIdx = qIndex + 1;
     if (nextIdx >= QUESTIONS_PER_SESSION) {
       setPhase('done');
-      onComplete?.();
       return;
     }
     setQIndex(nextIdx);
@@ -207,11 +196,6 @@ export default function PracticeArena({ onComplete, voiceEnabled = false }) {
         <div style={{ display: 'flex', gap: '16px' }}>
           <XPBar />
           <StreakFlame streak={state.streak} />
-          <div className="hud-item hearts">
-            {Array.from({ length: 3 }).map((_, i) => (
-              <span key={i} style={{ opacity: i < hearts ? 1 : 0.3, filter: i < hearts ? 'none' : 'grayscale(1)' }}>❤️</span>
-            ))}
-          </div>
         </div>
         <div className="practice-progress-info">
           <span className="practice-q-num">Q{qIndex + 1} / {QUESTIONS_PER_SESSION}</span>

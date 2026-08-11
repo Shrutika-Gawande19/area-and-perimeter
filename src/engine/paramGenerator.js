@@ -180,9 +180,16 @@ export function generateQuestion(template, rng) {
   const character = template.characterPool?.length
     ? rng.pick(template.characterPool)
     : '';
-  const object = template.objectPool?.length
+  let object = template.objectPool?.length
     ? rng.pick(template.objectPool)
     : '';
+
+  let materialItem = null;
+  if (template.materialPool?.length) {
+    materialItem = rng.pick(template.materialPool);
+    object = materialItem.object;
+    params.material = materialItem.material;
+  }
 
   // 4. Compute correct answer
   let correctAnswer = null;
@@ -191,11 +198,25 @@ export function generateQuestion(template, rng) {
   // Handle special formula types
   if (formula === 'area_and_perimeter') {
     correctAnswer = `${params.length * params.width} m² area, ${2 * (params.length + params.width)} m perimeter`;
-  } else if (formula === 'wrong_check' || formula === 'material_answer') {
-    correctAnswer = 'special';
+  } else if (formula === 'wrong_check') {
+    const isCorrect = rng.next() > 0.5;
+    if (isCorrect) {
+      params.wrongWidth = params.width;
+      params.truthValue = "correct";
+      correctAnswer = true;
+    } else {
+      let offset = rng.int(1, 5) * (rng.next() > 0.5 ? 1 : -1);
+      if (params.width + offset <= 0) offset = 2;
+      params.wrongWidth = params.width + offset;
+      params.truthValue = "incorrect";
+      correctAnswer = false;
+    }
+    params.correctWidth = params.width;
+  } else if (formula === 'material_answer') {
+    correctAnswer = materialItem ? materialItem.answer : 'area';
   } else {
     correctAnswer = safeEval(formula, { ...params, Math });
-    if (correctAnswer !== null) correctAnswer = Math.round(correctAnswer * 100) / 100;
+    if (correctAnswer !== null && typeof correctAnswer === 'number') correctAnswer = Math.round(correctAnswer * 100) / 100;
   }
 
   // 5. Build signature for no-repeat tracking
@@ -208,12 +229,31 @@ export function generateQuestion(template, rng) {
   // 7. Generate options for multiple_choice
   let options = null;
   let correctIndex = 0;
-  if (template.type === 'multiple_choice' && typeof correctAnswer === 'number') {
-    const distractors = generateDistractors(template, params, correctAnswer, rng);
-    const allOptions = [correctAnswer, ...distractors.slice(0, 3)];
-    const shuffled = rng.shuffle(allOptions);
-    options = shuffled.map(val => ({ value: val, label: `${val} ${template.answerUnit}` }));
-    correctIndex = shuffled.indexOf(correctAnswer);
+  if (template.type === 'multiple_choice') {
+    if (typeof correctAnswer === 'number') {
+      const distractors = generateDistractors(template, params, correctAnswer, rng);
+      const allOptions = [correctAnswer, ...distractors.slice(0, 3)];
+      const shuffled = rng.shuffle(allOptions);
+      options = shuffled.map(val => ({ value: val, label: `${val} ${template.answerUnit}` }));
+      correctIndex = shuffled.indexOf(correctAnswer);
+    } else if (formula === 'area_and_perimeter') {
+      const area = params.length * params.width;
+      const perim = 2 * (params.length + params.width);
+      const distractors = [
+        `${perim} m² area, ${area} m perimeter`,
+        `${area} m² area, ${params.length + params.width} m perimeter`,
+        `${params.length * 2 + params.width} m² area, ${perim} m perimeter`
+      ];
+      const allOptions = [correctAnswer, ...distractors];
+      const shuffled = rng.shuffle(allOptions);
+      options = shuffled.map(val => ({ value: val, label: val }));
+      correctIndex = shuffled.indexOf(correctAnswer);
+    } else if (formula === 'material_answer') {
+      const allOptions = ['area', 'perimeter'];
+      const shuffled = rng.shuffle(allOptions);
+      options = shuffled.map(val => ({ value: val, label: val }));
+      correctIndex = shuffled.indexOf(correctAnswer);
+    }
   }
 
   // 8. Worked solution

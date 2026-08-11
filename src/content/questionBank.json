@@ -446,7 +446,7 @@
       "workedSolutionTemplate": "Area = ({l1}×{w1}) + ({l2}×{w2}) = {area1} + {area2} = {answer} square units."
     },
     {
-      "id": "ma-miss-01", "tier": "master", "concept": "area", "type": "multiple_choice",
+      "id": "ma-miss-01", "tier": "master", "concept": "area", "type": "true_false",
       "templateText": "A rectangular field has an area of {area} m². The length is {length} m. {character} says the width is {wrongWidth} m. Is {character} correct?",
       "paramRanges": { "length": { "min": 5, "max": 25 }, "width": { "min": 4, "max": 20 } },
       "characterPool": ["Priya", "Noah", "Sarah", "Ahmed", "Emma"],
