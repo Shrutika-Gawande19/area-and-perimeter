@@ -1,0 +1,71 @@
+.practice-arena {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.practice-select-header { text-align: center; }
+.practice-arena-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+.practice-arena-subtitle { font-size: var(--font-size-lg); color: var(--text-secondary); }
+
+/* HUD */
+.practice-hud {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-4) var(--space-5);
+  background: rgba(10,10,46,0.7);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-md);
+}
+
+.practice-progress-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.practice-q-num {
+  font-family: var(--font-display);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Loading */
+.practice-loading {
+  text-align: center;
+  padding: var(--space-20);
+  color: var(--text-secondary);
+}
+.practice-loading-spinner {
+  font-size: 3rem;
+  animation: pulse 1s ease-in-out infinite;
+  margin-bottom: var(--space-4);
+}
+
+/* Done */
+.practice-done {
+  text-align: center;
+  padding: var(--space-10);
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  gap: var(--space-6);
+}
+.practice-done-icon { font-size: 4rem; animation: bounce 1s ease-in-out 3; }
+.practice-done h3 { font-family: var(--font-display); font-size: var(--font-size-3xl); font-weight: 700; }
+.practice-done p { color: var(--text-secondary); }
+.practice-done-stats { display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap; }
+.practice-done-actions { display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap; }

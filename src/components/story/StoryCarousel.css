@@ -1,0 +1,382 @@
+/* ===================================================================
+   STORY PHASE — exact match to screenshot (left image / right content)
+   =================================================================== */
+
+/* ── Full-screen wrapper ── */
+.sc-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* top padding clears the fixed journey-bar (~52px tall) */
+  padding: 64px 16px 20px;
+  gap: 0;
+}
+
+/* ── Floating background glyphs ── */
+.sc-floating-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.sc-float-sym {
+  position: absolute;
+  font-size: 2.8rem;
+  color: rgba(255, 255, 255, 0.035);
+  animation: scFloat 24s infinite ease-in-out;
+  user-select: none;
+}
+@keyframes scFloat {
+  0%   { transform: translateY(0)    rotate(0deg);   opacity: 0.035; }
+  50%  { transform: translateY(-28px) rotate(180deg); opacity: 0.07;  }
+  100% { transform: translateY(0)    rotate(360deg); opacity: 0.035; }
+}
+
+/* ══════════════════════════════════════
+   CARD WRAPPER + ENTRY ANIMATION
+══════════════════════════════════════ */
+.sc-card-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 900px;
+  animation: scFadeUp 0.45s ease both;
+}
+@keyframes scFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ══════════════════════════════════════
+   MAIN CARD — two-column grid
+══════════════════════════════════════ */
+.sc-card {
+  display: grid;
+  /* Left ~44%  Right ~56% — mirrors the screenshot proportions */
+  grid-template-columns: 44% 56%;
+  min-height: 440px;
+  background: rgba(16, 14, 60, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 22px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.sc-card-fade {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* ══════════════════════════════════════
+   LEFT PANEL — image
+══════════════════════════════════════ */
+.sc-left {
+  position: relative;
+  overflow: hidden;
+  background: #080820;
+}
+
+/* Image fills the entire left panel — object-fit cover keeps it looking great */
+.sc-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 2;
+  display: block;
+}
+.sc-img-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.18);
+  font-size: 1.1rem;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  z-index: 1;
+  padding: 20px;
+  text-align: center;
+}
+
+/* ── Chapter badge (top-left on image) ── */
+.sc-chapter-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.60);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 9999px;
+  padding: 5px 13px 5px 10px;
+  color: #fff;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.80rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.sc-badge-icon { font-size: 0.9rem; }
+
+/* ── Progress bar at bottom of image ── */
+.sc-img-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 10;
+}
+.sc-img-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  transition: width 0.5s ease-out;
+}
+
+/* ── Replay button (bottom-left on image) ── */
+.sc-replay-btn {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+  padding: 7px 18px;
+  color: #fff;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.sc-replay-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: scale(1.05);
+}
+
+/* ══════════════════════════════════════
+   RIGHT PANEL — story content
+══════════════════════════════════════ */
+.sc-right {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 30px 34px 26px 34px;
+  overflow-y: auto;
+}
+
+/* ── Title ── */
+.sc-title {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+/* Emoji after the title — matches the 🌟 in ss */
+.sc-title-emoji {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* ── Story paragraph — large, bold, readable ── */
+.sc-text {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 1.3rem;          /* big enough to read easily */
+  line-height: 1.78;
+  color: rgba(255, 255, 255, 0.93);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* ── Highlight box — dark amber bg, bold yellow text ── */
+.sc-highlight-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(120, 70, 0, 0.38);
+  border: 1.5px solid rgba(251, 191, 36, 0.35);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+.sc-sparkle {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.sc-highlight-text {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fbbf24;
+  line-height: 1.5;
+}
+
+/* ── Mascot + white speech bubble ── */
+.sc-mascot-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sc-mascot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+}
+/* WHITE bubble — exactly like the screenshot */
+.sc-bubble {
+  position: relative;
+  background: #ffffff;
+  border-radius: 14px;
+  border-bottom-left-radius: 4px;
+  padding: 10px 16px;
+  color: #1a1a2e;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+/* Left-pointing triangle tail */
+.sc-bubble::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 8px solid transparent;
+  border-right-color: #ffffff;
+}
+.sc-bubble-emoji { font-size: 1rem; }
+
+/* ── Bottom nav (dots + Next button) ── */
+.sc-bottom-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* Dots */
+.sc-dots {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.sc-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.20);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.sc-dot.done  { background: #8b5cf6; }
+.sc-dot.active {
+  background: #fbbf24;
+  transform: scale(1.6);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.75);
+}
+.sc-dot:hover:not(.active) { background: rgba(255, 255, 255, 0.45); }
+
+/* ← Back button */
+.sc-btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 22px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+.sc-btn-back:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Next / Explore button */
+.sc-btn-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 28px;
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+  color: #ffffff;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(109, 40, 217, 0.50);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.sc-btn-next:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.65);
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE — stack on small screens
+══════════════════════════════════════ */
+@media (max-width: 680px) {
+  .sc-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: 260px auto;
+  }
+  .sc-left  { min-height: 260px; }
+  .sc-right { padding: 22px 20px; max-height: none; }
+  .sc-title { font-size: 1.45rem; }
+  .sc-text  { font-size: 1rem; }
+  .sc-bottom-nav { flex-direction: column; gap: 14px; }
+}

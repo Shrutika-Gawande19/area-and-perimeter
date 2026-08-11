@@ -1,0 +1,42 @@
+[
+  {
+    "id": "scene-1",
+    "image": "/assets/scenes/garden_empty_1784471378948.png",
+    "title": "The Perfect Garden",
+    "text": "Maya wants to build a beautiful new community garden! She has a perfect rectangular piece of land, but she needs a plan before she starts planting.",
+    "highlight": "\"Let's build the perfect garden!\"",
+    "mascotText": "I'm ready to help measure! 📏"
+  },
+  {
+    "id": "scene-2",
+    "image": "/assets/scenes/garden_fence_1784471391343.png",
+    "title": "Building a Fence",
+    "text": "First, Maya needs a fence all the way around the garden to keep the bunnies out. We have to measure the total distance around the edge.",
+    "highlight": "\"How far is it around? That's the Perimeter!\"",
+    "mascotText": "Perimeter means around the outside! 🚧"
+  },
+  {
+    "id": "scene-3",
+    "image": "/assets/scenes/garden_inside_1784471402770.png",
+    "title": "Covering the Inside",
+    "text": "Now the fence is done! Maya wants to cover the inside with grass and plant pretty flowers. We need to measure how much flat space is inside the fence.",
+    "highlight": "\"How much space is inside? That's the Area!\"",
+    "mascotText": "Area means the space inside! 🌱"
+  },
+  {
+    "id": "scene-4",
+    "image": "/assets/scenes/garden_concept_1784471412738.png",
+    "title": "Around vs. Inside",
+    "text": "Remember: The distance around the boundary is the Perimeter (like a fence). The space covering the inside is the Area (like grass or tiles). They are two different things!",
+    "highlight": "\"Fence = Perimeter. Grass = Area!\"",
+    "mascotText": "You've got this! 💡"
+  },
+  {
+    "id": "scene-5",
+    "image": "/assets/scenes/garden_explore_1784471423958.png",
+    "title": "Your Turn!",
+    "text": "Now you know the difference between Area and Perimeter! Let's head over to the simulator and try building some gardens of our own.",
+    "highlight": "\"Let's explore some shapes!\"",
+    "mascotText": "Time to simulate! 🚀"
+  }
+]

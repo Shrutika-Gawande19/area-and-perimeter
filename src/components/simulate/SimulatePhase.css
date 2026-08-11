@@ -1,0 +1,470 @@
+/* ======================================================
+   SIMULATE PHASE — Full-Page Layout
+   ====================================================== */
+.simulate-phase-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 60px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+/* ── Page Header ── */
+.simulate-phase-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.simulate-phase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 18px;
+  background: rgba(124, 92, 191, 0.2);
+  border: 1px solid rgba(124, 92, 191, 0.4);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--purple-light, #a78bfa);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+.simulate-phase-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.simulate-phase-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+}
+
+/* ── Station Tab Navigation ── */
+.station-tabs {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 900px;
+}
+
+.station-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  text-align: left;
+  min-width: 220px;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.station-tab:hover:not(.locked) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.station-tab.active {
+  background: rgba(124, 92, 191, 0.2);
+  border-color: var(--purple-mid, #7c5cbf);
+  color: var(--text-primary);
+  box-shadow: 0 0 20px rgba(124, 92, 191, 0.25);
+}
+
+.station-tab.completed {
+  background: rgba(76, 175, 80, 0.12);
+  border-color: rgba(76, 175, 80, 0.4);
+  color: var(--green-light);
+}
+
+.station-tab.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.station-tab-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+  display: block;
+  line-height: 1;
+}
+
+.station-tab-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.station-tab-label {
+  font-family: var(--font-display);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: inherit;
+}
+
+.station-tab-sub {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.station-tab.active .station-tab-sub {
+  color: var(--text-secondary);
+}
+
+.station-tab.completed .station-tab-label {
+  color: var(--green-light);
+}
+
+.station-tab-active-dot {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ── Station Progress Track ── */
+.station-progress-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 0 auto;
+}
+
+.station-progress-item {
+  display: flex;
+  align-items: center;
+}
+
+.station-progress-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: all 0.4s ease;
+  flex-shrink: 0;
+}
+
+.station-progress-dot.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1a1a2e;
+  box-shadow: 0 0 16px rgba(255, 193, 7, 0.5);
+  transform: scale(1.1);
+}
+
+.station-progress-dot.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.station-progress-line {
+  width: 60px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  transition: background 0.4s ease;
+}
+
+.station-progress-line.filled {
+  background: var(--green);
+}
+
+/* ── Active Station Content ── */
+.active-station-content {
+  width: 100%;
+  max-width: 1100px;
+  animation: fadeIn 0.35s ease-out;
+}
+
+/* ── All Done Banner ── */
+.all-stations-done-banner {
+  text-align: center;
+  padding: var(--space-8);
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.15) 0%, rgba(255, 193, 7, 0.1) 100%);
+  border: 2px solid rgba(76, 175, 80, 0.4);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px rgba(76, 175, 80, 0.2);
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 600px;
+}
+
+.all-stations-done-banner h3 {
+  font-size: var(--font-size-2xl);
+  color: var(--green-light);
+}
+
+.all-stations-done-banner p {
+  color: var(--text-secondary);
+  font-size: var(--font-size-lg);
+  max-width: 500px;
+}
+
+.celebration-emojis {
+  font-size: 2.5rem;
+  letter-spacing: 0.2em;
+}
+
+/* ─────────────────────────────────────────────────────
+   STATION INTERNALS (GardenBuilder, RescuePuppy, ShapeShifter)
+   ───────────────────────────────────────────────────── */
+.simulate-phase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+}
+
+.sim-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.sim-character-bubble {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+}
+
+.sim-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: var(--space-2);
+}
+
+.sim-instruction {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Mission Tabs (inside RescuePuppy & ShapeShifter) */
+.sim-mission-tabs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* ── Layout ── */
+.sim-layout {
+  display: flex;
+  gap: var(--space-8);
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.sim-compare-layout .sim-canvas-area {
+  flex: 1;
+  min-width: 250px;
+}
+
+.sim-canvas-area {
+  flex: 2;
+  min-width: 320px;
+  background: var(--bg-card);
+  border: 1px solid var(--grid-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sim-canvas-title {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-3);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sim-panel {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ── Info Cards ── */
+.sim-card {
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+}
+
+.area-card {
+  background: rgba(76, 175, 80, 0.08);
+  border-color: rgba(76, 175, 80, 0.25);
+}
+.area-card h3 { color: var(--green-light); font-size: var(--font-size-lg); margin-bottom: var(--space-1); }
+
+.perimeter-card {
+  background: rgba(255, 193, 7, 0.08);
+  border-color: rgba(255, 193, 7, 0.25);
+}
+.perimeter-card h3 { color: var(--gold); font-size: var(--font-size-lg); margin-bottom: var(--space-1); }
+
+.sim-card-val {
+  font-family: var(--font-display);
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: var(--space-2) 0;
+}
+
+.sim-card-formula {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.sim-card-desc {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  margin-top: var(--space-2);
+}
+
+/* ── Actions ── */
+.sim-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.sim-hint {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.sim-success {
+  color: var(--green-light);
+  font-weight: 700;
+  font-size: var(--font-size-base);
+  margin-top: var(--space-2);
+  text-align: center;
+}
+
+/* ── SVG Tile / Fence Styles ── */
+.sim-garden-tile {
+  fill: rgba(76, 175, 80, 0.1);
+  stroke: rgba(76, 175, 80, 0.2);
+  stroke-width: 1;
+  animation: fadeInTile 0.3s ease-out backwards;
+  transition: fill 0.3s, stroke 0.3s;
+}
+
+.sim-garden-tile.highlight-area {
+  fill: rgba(76, 175, 80, 0.4);
+  stroke: rgba(76, 175, 80, 0.8);
+}
+
+.sim-garden-fence {
+  fill: none;
+  stroke: rgba(255, 193, 7, 0.3);
+  stroke-width: 2;
+  transition: all 0.3s;
+}
+
+.sim-garden-fence.highlight-perimeter {
+  stroke: var(--gold);
+  stroke-width: 4;
+  stroke-dasharray: 10 5;
+  animation: march 1s linear infinite;
+}
+
+/* ── ShapeShifter ── */
+.shape-checklist h4 {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-2);
+}
+
+.chip-outline {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-muted);
+}
+
+/* ── Keyframes ── */
+@keyframes march {
+  to { stroke-dashoffset: -15; }
+}
+
+@keyframes fadeInTile {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .station-tabs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .station-tab {
+    min-width: unset;
+  }
+
+  .sim-layout {
+    flex-direction: column;
+  }
+
+  .simulate-phase-wrapper {
+    padding: 80px var(--space-4) var(--space-8);
+  }
+}

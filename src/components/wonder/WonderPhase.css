@@ -1,0 +1,279 @@
+/* =====================================================
+   WONDER PHASE — pixel-perfect match to screenshot
+   ===================================================== */
+
+/* ── Full-screen container ── */
+.wp-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* top padding clears the fixed journey bar */
+  padding-top: 56px;
+}
+
+/* ── Floating math symbols in background ── */
+.wp-float-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.wp-float-sym {
+  position: absolute;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.055);
+  animation: wpFloat 20s infinite linear;
+  user-select: none;
+}
+@keyframes wpFloat {
+  0%   { transform: translate(0, 0)      rotate(0deg); }
+  25%  { transform: translate(25px, -35px) rotate(90deg); }
+  50%  { transform: translate(-15px, -70px) rotate(180deg); }
+  75%  { transform: translate(-45px, -35px) rotate(270deg); }
+  100% { transform: translate(0, 0)      rotate(360deg); }
+}
+
+/* ── Top bar: Home + Voice buttons ── */
+.wp-top-bar {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 200;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.wp-home-btn,
+.wp-voice-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.2s;
+}
+.wp-home-btn:hover,
+.wp-voice-btn:hover {
+  background: rgba(255, 255, 255, 0.20);
+  transform: scale(1.05);
+}
+.wp-voice-btn.on {
+  background: rgba(76, 175, 80, 0.22);
+  border-color: rgba(76, 175, 80, 0.5);
+  color: #4caf50;
+}
+
+/* ══════════════════════════════════════
+   MAIN CONTENT COLUMN
+══════════════════════════════════════ */
+.wp-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 540px;
+  padding: 0 16px;
+  animation: wpFadeUp 0.5s ease both;
+}
+@keyframes wpFadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Big purple question-mark orb ── */
+.wp-orb {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #6d28d9, #4c1d95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 0 6px rgba(109, 40, 217, 0.25),
+    0 0 40px rgba(109, 40, 217, 0.55);
+  animation: wpBob 3.2s ease-in-out infinite;
+}
+.wp-orb-icon {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  line-height: 1;
+}
+@keyframes wpBob {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-12px); }
+}
+
+/* ── Gold mascot coin (bookmark icon below orb) ── */
+.wp-mascot-coin {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.55);
+  margin-top: -4px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+}
+
+/* ── Glass question card ── */
+.wp-card {
+  width: 100%;
+  background: rgba(28, 18, 80, 0.82);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 22px;
+  padding: 28px 30px 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.wp-card-glow {
+  box-shadow: 0 12px 48px rgba(255, 193, 7, 0.25);
+  border-color: rgba(255, 193, 7, 0.3);
+}
+
+/* Three emojis at top of card */
+.wp-card-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.wp-card-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+/* Question text — large, bold, two-tone */
+.wp-card-question {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+.wp-card-question strong {
+  color: #ffffff;
+}
+.wp-card-question-highlight {
+  color: #a78bfa;   /* soft violet for the "How does…?" part */
+  font-weight: 800;
+}
+
+/* Example items row */
+.wp-examples {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.wp-example-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.wp-example-emoji {
+  font-size: 1.9rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+}
+.wp-example-label {
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Big wide CTA button — full width, purple gradient ── */
+.wp-cta-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 32px;
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  color: #fff;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 1.3rem;
+  font-weight: 800;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(109, 40, 217, 0.50);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  letter-spacing: 0.01em;
+  animation: wpBounceIn 0.5s ease 0.3s both;
+}
+.wp-cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(109, 40, 217, 0.65);
+}
+.wp-cta-btn:active { transform: translateY(0) scale(0.99); }
+.wp-cta-icon { font-size: 1rem; }
+
+/* ── Reveal success message ── */
+.wp-reveal-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 2rem;
+  animation: wpBounceIn 0.5s ease both;
+}
+.wp-reveal-msg p {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fbbf24;
+  text-align: center;
+}
+
+@keyframes wpBounceIn {
+  0%   { opacity: 0; transform: scale(0.75); }
+  60%  { opacity: 1; transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .wp-card { padding: 22px 18px; }
+  .wp-card-question { font-size: 1.1rem; }
+  .wp-cta-btn { font-size: 1rem; padding: 15px 20px; }
+  .wp-examples { gap: 12px; }
+}

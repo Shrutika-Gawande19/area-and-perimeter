@@ -1,0 +1,14 @@
+.grid-canvas-wrapper {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--grid-line);
+  box-shadow: var(--shadow-sim);
+  background: rgba(10,10,46,0.8);
+  cursor: crosshair;
+}
+
+.grid-canvas-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

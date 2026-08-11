@@ -1,0 +1,148 @@
+.formula-reveal {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.formula-reveal-intro {
+  text-align: center;
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Grid */
+.formula-reveal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+@media (max-width: 700px) {
+  .formula-reveal-grid { grid-template-columns: 1fr; }
+}
+
+/* Formula Cards */
+.formula-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.formula-card--area {
+  border-color: rgba(76,175,80,0.3);
+  box-shadow: 0 0 20px rgba(76,175,80,0.08);
+}
+
+.formula-card--perimeter {
+  border-color: rgba(255,193,7,0.3);
+  box-shadow: 0 0 20px rgba(255,193,7,0.08);
+}
+
+.formula-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.formula-card-icon { font-size: 1.5rem; }
+
+.formula-card-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.formula-card--area .formula-card-formula {
+  font-family: var(--font-display);
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--green-light);
+  text-align: center;
+  padding: var(--space-3);
+  background: rgba(76,175,80,0.1);
+  border-radius: var(--radius-md);
+}
+
+.formula-card--perimeter .formula-card-formula {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--gold-light);
+  text-align: center;
+  padding: var(--space-3);
+  background: rgba(255,193,7,0.1);
+  border-radius: var(--radius-md);
+}
+
+/* Mini example */
+.formula-card-example { display: flex; flex-direction: column; gap: var(--space-3); }
+.formula-mini-svg { width: 100%; height: 80px; border-radius: var(--radius-sm); }
+.formula-card-example-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  text-align: center;
+}
+.formula-card-example-text strong { color: var(--text-primary); }
+
+/* Steps */
+.formula-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.formula-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius-sm);
+}
+
+.formula-step-num {
+  flex-shrink: 0;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--purple-mid);
+  color: white;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.formula-step-label {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.formula-step-desc {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Square note */
+.formula-square-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+/* CTA */
+.formula-cta { display: flex; justify-content: center; }

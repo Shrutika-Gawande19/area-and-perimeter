@@ -1,0 +1,18 @@
+[
+  { "id": "john",   "name": "John",    "country": "USA",         "emoji": "🧑‍🌾", "color": "#ffc107", "story": "backyard garden",    "theme": "perimeter" },
+  { "id": "sarah",  "name": "Sarah",   "country": "UK",          "emoji": "👩‍🏫", "color": "#4caf50", "story": "classroom carpet",   "theme": "area" },
+  { "id": "priya",  "name": "Priya",   "country": "India",       "emoji": "👩‍🎨", "color": "#9c27b0", "story": "mural wall",         "theme": "build" },
+  { "id": "ahmed",  "name": "Ahmed",   "country": "UAE",         "emoji": "⚽",   "color": "#00bcd4", "story": "football pitch",     "theme": "both" },
+  { "id": "liu",    "name": "Liu Wei", "country": "China",       "emoji": "🏠",   "color": "#ff7043", "story": "L-shaped room",      "theme": "composite" },
+  { "id": "sofia",  "name": "Sofia",   "country": "Brazil",      "emoji": "🦋",   "color": "#e91e63", "story": "butterfly garden",   "theme": "area" },
+  { "id": "yuki",   "name": "Yuki",    "country": "Japan",       "emoji": "🎋",   "color": "#8bc34a", "story": "zen garden",         "theme": "perimeter" },
+  { "id": "fatima", "name": "Fatima",  "country": "Egypt",       "emoji": "🏺",   "color": "#ff9800", "story": "mosaic tile floor",  "theme": "area" },
+  { "id": "diego",  "name": "Diego",   "country": "Mexico",      "emoji": "🎪",   "color": "#f44336", "story": "festival stage",     "theme": "perimeter" },
+  { "id": "emma",   "name": "Emma",    "country": "Australia",   "emoji": "🦘",   "color": "#03a9f4", "story": "wildlife enclosure", "theme": "both" },
+  { "id": "kwame",  "name": "Kwame",   "country": "Ghana",       "emoji": "🌍",   "color": "#4caf50", "story": "school farm plot",   "theme": "area" },
+  { "id": "elena",  "name": "Elena",   "country": "Italy",       "emoji": "🎭",   "color": "#9c27b0", "story": "theatre stage",      "theme": "perimeter" },
+  { "id": "noah",   "name": "Noah",    "country": "Germany",     "emoji": "🏗️",   "color": "#607d8b", "story": "building blueprint", "theme": "both" },
+  { "id": "aisha",  "name": "Aisha",   "country": "Nigeria",     "emoji": "🌺",   "color": "#e91e63", "story": "flower bed",         "theme": "area" },
+  { "id": "minjun", "name": "Min-jun", "country": "South Korea", "emoji": "🎮",   "color": "#3f51b5", "story": "gaming room",        "theme": "perimeter" },
+  { "id": "mike",   "name": "Mike",    "country": "Canada",      "emoji": "🍁",   "color": "#ff5722", "story": "hockey rink",        "theme": "both" }
+]

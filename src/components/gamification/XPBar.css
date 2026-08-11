@@ -1,0 +1,33 @@
+.xp-bar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  max-width: 200px;
+}
+
+.xp-bar-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-family: var(--font-display);
+}
+
+.xp-bar-level {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--teal-light);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.xp-bar-value {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.xp-bar-current { color: var(--gold); }
+.xp-bar-target { color: var(--text-muted); font-size: var(--font-size-xs); }
+
+.xp-bar-track { height: 8px; }
+.xp-bar-fill { background: linear-gradient(90deg, var(--gold-light), var(--gold)); }

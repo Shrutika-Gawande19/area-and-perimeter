@@ -1,0 +1,158 @@
+/* Shared sim styles */
+.sim-panel {
+  background: rgba(10, 10, 46, 0.85);
+  border: 1px solid var(--grid-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 680px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-sim);
+}
+
+.sim-header { text-align: center; }
+.sim-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+.sim-instruction {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.sim-highlight { color: var(--gold-light); }
+
+.sim-controls { display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; }
+.sim-reset-btn { opacity: 0.7; }
+.sim-reset-btn:hover { opacity: 1; }
+.sim-cta { display: flex; justify-content: center; }
+
+/* Fence Walker */
+.fence-meter {
+  text-align: center;
+  padding: var(--space-4);
+  background: rgba(255,193,7,0.08);
+  border: 1px solid rgba(255,193,7,0.2);
+  border-radius: var(--radius-md);
+}
+.fence-meter-label { font-size: var(--font-size-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.fence-meter-value { font-family: var(--font-display); margin: 4px 0; }
+.fence-meter-num { font-size: var(--font-size-3xl); font-weight: 700; color: var(--gold); }
+.fence-meter-unit { font-size: var(--font-size-lg); color: var(--text-secondary); }
+
+.fence-edges {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+.fence-edge-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.04);
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+.fence-edge-item.done {
+  background: rgba(255,193,7,0.1);
+  color: var(--gold-light);
+  border: 1px solid rgba(255,193,7,0.2);
+}
+.fence-edge-check {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.fence-edge-item.done .fence-edge-check {
+  background: var(--gold);
+  color: #1a1a2e;
+}
+
+/* Tile Counter */
+.tile-counter {
+  text-align: center;
+  padding: var(--space-4);
+  background: rgba(76,175,80,0.08);
+  border: 1px solid rgba(76,175,80,0.2);
+  border-radius: var(--radius-md);
+}
+.tile-counter-label { font-size: var(--font-size-xs); color: var(--text-muted); text-transform: uppercase; margin-top: 4px; }
+.tile-counter-value { font-family: var(--font-display); }
+.tile-counter-num { font-size: var(--font-size-3xl); font-weight: 700; color: var(--green-light); }
+.tile-counter-sep { font-size: var(--font-size-xl); color: var(--text-muted); margin: 0 4px; }
+.tile-counter-total { font-size: var(--font-size-3xl); font-weight: 700; color: var(--text-muted); }
+
+.tile-success {
+  padding: var(--space-4) var(--space-5);
+  background: rgba(76,175,80,0.15);
+  border: 1px solid rgba(76,175,80,0.3);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: var(--font-size-base);
+  color: var(--green-light);
+  line-height: 1.6;
+}
+.tile-success strong { color: var(--text-primary); }
+
+/* Build-a-Rectangle */
+.build-readouts {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.build-formula-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+@media (max-width: 600px) {
+  .build-formula-bar { grid-template-columns: 1fr; }
+  .fence-edges { grid-template-columns: 1fr; }
+}
+
+.build-formula-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+.build-formula-item--area {
+  background: rgba(76,175,80,0.1);
+  border: 1px solid rgba(76,175,80,0.25);
+}
+
+.build-formula-item--perimeter {
+  background: rgba(255,193,7,0.1);
+  border: 1px solid rgba(255,193,7,0.25);
+}
+
+.build-formula-label {
+  font-family: var(--font-display);
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+.build-formula-val {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  text-align: center;
+}
+.build-formula-val strong { color: var(--text-primary); font-size: var(--font-size-lg); }

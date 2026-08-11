@@ -1,0 +1,461 @@
+{
+  "tierConfig": {
+    "sprout":   { "paramMax": 10, "gridVisible": true,  "types": ["area", "perimeter"] },
+    "builder":  { "paramMax": 20, "gridVisible": true,  "types": ["area", "perimeter", "missing_side"] },
+    "architect":{ "paramMax": 50, "gridVisible": false, "types": ["area", "perimeter", "missing_side", "discrimination"] },
+    "master":   { "paramMax": 50, "gridVisible": false, "types": ["composite", "unit_conversion", "discrimination"] }
+  },
+  "templates": [
+    {
+      "id": "sp-area-01", "tier": "sprout", "concept": "area", "type": "multiple_choice",
+      "templateText": "{character} is covering a {object} with square tiles. It is {length} units long and {width} units wide. What is the area?",
+      "paramRanges": { "length": { "min": 2, "max": 10 }, "width": { "min": 2, "max": 10 } },
+      "characterPool": ["John", "Sarah", "Mike", "Priya", "Emma"],
+      "objectPool": ["garden bed", "classroom carpet", "table top", "picture frame"],
+      "answerFormula": "length * width",
+      "answerUnit": "square units",
+      "distractorStrategies": ["perimeter_confusion", "off_by_one_side", "addition_instead_of_multiplication"],
+      "workedSolutionTemplate": "Area = length × width = {length} × {width} = {answer} square units."
+    },
+    {
+      "id": "sp-area-02", "tier": "sprout", "concept": "area", "type": "multiple_choice",
+      "templateText": "A rectangle is {length} cm long and {width} cm wide. What is its area?",
+      "paramRanges": { "length": { "min": 2, "max": 10 }, "width": { "min": 2, "max": 10 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "length * width",
+      "answerUnit": "cm²",
+      "distractorStrategies": ["perimeter_confusion", "addition_instead_of_multiplication", "double_one_side"],
+      "workedSolutionTemplate": "Area = length × width = {length} × {width} = {answer} cm²."
+    },
+    {
+      "id": "sp-area-03", "tier": "sprout", "concept": "area", "type": "true_false",
+      "templateText": "A shape that is {length} units long and {width} units wide has an area of {wrongAnswer} square units.",
+      "paramRanges": { "length": { "min": 2, "max": 8 }, "width": { "min": 2, "max": 8 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "length * width",
+      "answerUnit": "square units",
+      "distractorStrategies": ["perimeter_confusion"],
+      "workedSolutionTemplate": "Area = {length} × {width} = {answer} square units. The statement was {truthValue}."
+    },
+    {
+      "id": "sp-area-04", "tier": "sprout", "concept": "area", "type": "numeric_input",
+      "templateText": "{character} needs to tile a floor that is {length} units long and {width} units wide. How many tiles are needed?",
+      "paramRanges": { "length": { "min": 2, "max": 10 }, "width": { "min": 2, "max": 8 } },
+      "characterPool": ["Yuki", "Fatima", "Kwame", "Aisha", "Sofia"],
+      "objectPool": [],
+      "answerFormula": "length * width",
+      "answerUnit": "tiles",
+      "distractorStrategies": [],
+      "workedSolutionTemplate": "Each tile covers 1 square unit. Total tiles = {length} × {width} = {answer} tiles."
+    },
+    {
+      "id": "sp-area-05", "tier": "sprout", "concept": "area", "type": "multiple_choice",
+      "templateText": "A square has a side length of {side} units. What is its area?",
+      "paramRanges": { "side": { "min": 2, "max": 9 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "side * side",
+      "answerUnit": "square units",
+      "distractorStrategies": ["perimeter_of_square", "double_side", "off_by_one"],
+      "workedSolutionTemplate": "Area of a square = side × side = {side} × {side} = {answer} square units."
+    },
+    {
+      "id": "sp-peri-01", "tier": "sprout", "concept": "perimeter", "type": "multiple_choice",
+      "templateText": "{character} wants to put a fence around a {object} that is {length} units long and {width} units wide. How much fencing does {character} need?",
+      "paramRanges": { "length": { "min": 2, "max": 10 }, "width": { "min": 2, "max": 10 } },
+      "characterPool": ["John", "Diego", "Elena", "Yuki", "Mike"],
+      "objectPool": ["garden", "playground", "sandpit", "pond"],
+      "answerFormula": "2 * (length + width)",
+      "answerUnit": "units",
+      "distractorStrategies": ["area_confusion", "only_two_sides", "add_not_double"],
+      "workedSolutionTemplate": "Perimeter = 2 × (length + width) = 2 × ({length} + {width}) = 2 × {sum} = {answer} units."
+    },
+    {
+      "id": "sp-peri-02", "tier": "sprout", "concept": "perimeter", "type": "multiple_choice",
+      "templateText": "A rectangle has a length of {length} cm and a width of {width} cm. What is its perimeter?",
+      "paramRanges": { "length": { "min": 2, "max": 10 }, "width": { "min": 2, "max": 10 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "2 * (length + width)",
+      "answerUnit": "cm",
+      "distractorStrategies": ["area_confusion", "only_two_sides", "add_not_double"],
+      "workedSolutionTemplate": "Perimeter = 2 × (l + w) = 2 × ({length} + {width}) = {answer} cm."
+    },
+    {
+      "id": "sp-peri-03", "tier": "sprout", "concept": "perimeter", "type": "numeric_input",
+      "templateText": "A square garden has sides of {side} m. What is the perimeter?",
+      "paramRanges": { "side": { "min": 2, "max": 9 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "4 * side",
+      "answerUnit": "m",
+      "distractorStrategies": [],
+      "workedSolutionTemplate": "Perimeter of a square = 4 × side = 4 × {side} = {answer} m."
+    },
+    {
+      "id": "sp-peri-04", "tier": "sprout", "concept": "perimeter", "type": "true_false",
+      "templateText": "A rectangle that is {length} units long and {width} units wide has a perimeter of {wrongAnswer} units.",
+      "paramRanges": { "length": { "min": 2, "max": 8 }, "width": { "min": 2, "max": 8 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "2 * (length + width)",
+      "answerUnit": "units",
+      "distractorStrategies": ["area_confusion"],
+      "workedSolutionTemplate": "Perimeter = 2 × ({length} + {width}) = {answer} units. The statement was {truthValue}."
+    },
+    {
+      "id": "sp-peri-05", "tier": "sprout", "concept": "perimeter", "type": "multiple_choice",
+      "templateText": "{character} walks all the way around a {object} that measures {length} m by {width} m. How far does {character} walk?",
+      "paramRanges": { "length": { "min": 3, "max": 10 }, "width": { "min": 2, "max": 8 } },
+      "characterPool": ["John", "Ahmed", "Noah", "Min-jun", "Emma"],
+      "objectPool": ["football field", "park", "swimming pool", "tennis court"],
+      "answerFormula": "2 * (length + width)",
+      "answerUnit": "m",
+      "distractorStrategies": ["area_confusion", "only_one_pair"],
+      "workedSolutionTemplate": "Walking all the way around = perimeter = 2 × ({length} + {width}) = {answer} m."
+    },
+    {
+      "id": "sp-area-06", "tier": "sprout", "concept": "area", "type": "multiple_choice",
+      "templateText": "How many square centimetres is a {length} cm × {width} cm rectangle?",
+      "paramRanges": { "length": { "min": 2, "max": 10 }, "width": { "min": 2, "max": 10 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "length * width",
+      "answerUnit": "cm²",
+      "distractorStrategies": ["perimeter_confusion", "addition_instead_of_multiplication"],
+      "workedSolutionTemplate": "Area = {length} × {width} = {answer} cm²."
+    },
+    {
+      "id": "sp-area-07", "tier": "sprout", "concept": "area", "type": "numeric_input",
+      "templateText": "A rectangle has 4 rows of {width} unit squares each. How many unit squares are there in total?",
+      "paramRanges": { "width": { "min": 2, "max": 10 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "4 * width",
+      "answerUnit": "square units",
+      "distractorStrategies": [],
+      "workedSolutionTemplate": "4 rows × {width} squares per row = {answer} square units."
+    },
+    {
+      "id": "sp-peri-06", "tier": "sprout", "concept": "perimeter", "type": "multiple_choice",
+      "templateText": "A rectangle is {length} units long and {width} units wide. Which calculation gives the perimeter?",
+      "paramRanges": { "length": { "min": 3, "max": 9 }, "width": { "min": 2, "max": 7 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "2 * (length + width)",
+      "answerUnit": "units",
+      "distractorStrategies": ["formula_options"],
+      "workedSolutionTemplate": "Perimeter = 2 × (l + w) = 2 × ({length} + {width}) = {answer} units."
+    },
+    {
+      "id": "bu-area-01", "tier": "builder", "concept": "area", "type": "multiple_choice",
+      "templateText": "{character} is designing a {object} that is {length} cm long and {width} cm wide. What is the area in cm²?",
+      "paramRanges": { "length": { "min": 5, "max": 20 }, "width": { "min": 3, "max": 15 } },
+      "characterPool": ["Priya", "Noah", "Emma", "Kwame", "Mike"],
+      "objectPool": ["mural wall", "sports mat", "flag", "billboard", "tablecloth"],
+      "answerFormula": "length * width",
+      "answerUnit": "cm²",
+      "distractorStrategies": ["perimeter_confusion", "off_by_one_side", "double_one_side"],
+      "workedSolutionTemplate": "Area = l × w = {length} × {width} = {answer} cm²."
+    },
+    {
+      "id": "bu-area-02", "tier": "builder", "concept": "area", "type": "numeric_input",
+      "templateText": "A rectangular field is {length} m long and {width} m wide. What is its area?",
+      "paramRanges": { "length": { "min": 8, "max": 20 }, "width": { "min": 5, "max": 15 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "length * width",
+      "answerUnit": "m²",
+      "distractorStrategies": [],
+      "workedSolutionTemplate": "Area = {length} × {width} = {answer} m²."
+    },
+    {
+      "id": "bu-area-03", "tier": "builder", "concept": "area", "type": "multiple_choice",
+      "templateText": "{character} tiles a bathroom floor that is {length} m long and {width} m wide. Each tile covers 1 m². How many tiles are needed?",
+      "paramRanges": { "length": { "min": 4, "max": 15 }, "width": { "min": 3, "max": 12 } },
+      "characterPool": ["Noah", "Diego", "Elena", "Aisha", "Fatima"],
+      "objectPool": [],
+      "answerFormula": "length * width",
+      "answerUnit": "tiles",
+      "distractorStrategies": ["perimeter_confusion", "off_by_one_side"],
+      "workedSolutionTemplate": "Tiles needed = area of floor = {length} × {width} = {answer} tiles."
+    },
+    {
+      "id": "bu-peri-01", "tier": "builder", "concept": "perimeter", "type": "multiple_choice",
+      "templateText": "{character} needs to put a border around a {object} that is {length} cm long and {width} cm wide. How long is the border?",
+      "paramRanges": { "length": { "min": 5, "max": 20 }, "width": { "min": 4, "max": 15 } },
+      "characterPool": ["Sarah", "Sofia", "Elena", "Yuki", "Min-jun"],
+      "objectPool": ["painting", "poster", "bulletin board", "window frame", "mirror"],
+      "answerFormula": "2 * (length + width)",
+      "answerUnit": "cm",
+      "distractorStrategies": ["area_confusion", "only_two_sides"],
+      "workedSolutionTemplate": "Perimeter = 2 × (l + w) = 2 × ({length} + {width}) = {answer} cm."
+    },
+    {
+      "id": "bu-peri-02", "tier": "builder", "concept": "perimeter", "type": "numeric_input",
+      "templateText": "A rectangular park is {length} m long and {width} m wide. What is the perimeter of the park?",
+      "paramRanges": { "length": { "min": 10, "max": 20 }, "width": { "min": 6, "max": 15 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "2 * (length + width)",
+      "answerUnit": "m",
+      "distractorStrategies": [],
+      "workedSolutionTemplate": "Perimeter = 2 × ({length} + {width}) = 2 × {sum} = {answer} m."
+    },
+    {
+      "id": "bu-miss-01", "tier": "builder", "concept": "area", "type": "multiple_choice",
+      "templateText": "A rectangle has an area of {area} cm². Its length is {length} cm. What is its width?",
+      "paramRanges": { "length": { "min": 3, "max": 10 }, "width": { "min": 3, "max": 10 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "area / length",
+      "answerUnit": "cm",
+      "distractorStrategies": ["off_by_one", "add_subtract"],
+      "workedSolutionTemplate": "Area = length × width, so width = area ÷ length = {area} ÷ {length} = {answer} cm.",
+      "derivedParams": { "area": "length * width" }
+    },
+    {
+      "id": "bu-miss-02", "tier": "builder", "concept": "perimeter", "type": "multiple_choice",
+      "templateText": "A rectangle has a perimeter of {perimeter} m. Its length is {length} m. What is its width?",
+      "paramRanges": { "length": { "min": 4, "max": 15 }, "width": { "min": 3, "max": 12 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "perimeter / 2 - length",
+      "answerUnit": "m",
+      "distractorStrategies": ["off_by_one", "half_perimeter"],
+      "workedSolutionTemplate": "P = 2×(l+w), so l+w = {perimeter}÷2 = {half}. Width = {half} - {length} = {answer} m.",
+      "derivedParams": { "perimeter": "2 * (length + width)" }
+    },
+    {
+      "id": "bu-area-04", "tier": "builder", "concept": "area", "type": "true_false",
+      "templateText": "Two rectangles — one {l1}×{w1} and one {l2}×{w2} — have the same area.",
+      "paramRanges": { "l1": { "min": 2, "max": 12 }, "w1": { "min": 2, "max": 12 }, "l2": { "min": 2, "max": 12 }, "w2": { "min": 2, "max": 12 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "l1 * w1 === l2 * w2",
+      "answerUnit": "",
+      "distractorStrategies": [],
+      "workedSolutionTemplate": "Area 1 = {l1} × {w1} = {area1}. Area 2 = {l2} × {w2} = {area2}. {truthValue}."
+    },
+    {
+      "id": "bu-peri-03", "tier": "builder", "concept": "perimeter", "type": "multiple_choice",
+      "templateText": "A square has a perimeter of {perimeter} cm. What is the length of one side?",
+      "paramRanges": { "side": { "min": 3, "max": 15 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "side",
+      "answerUnit": "cm",
+      "distractorStrategies": ["double_answer", "half_answer", "off_by_one"],
+      "workedSolutionTemplate": "A square has 4 equal sides. Side = perimeter ÷ 4 = {perimeter} ÷ 4 = {answer} cm.",
+      "derivedParams": { "perimeter": "4 * side" }
+    },
+    {
+      "id": "bu-area-05", "tier": "builder", "concept": "area", "type": "numeric_input",
+      "templateText": "{character}'s {object} has a length of {length} m and a width of {width} m. Calculate the area.",
+      "paramRanges": { "length": { "min": 6, "max": 18 }, "width": { "min": 4, "max": 12 } },
+      "characterPool": ["Ahmed", "Liu Wei", "Kwame", "Mike", "Sofia"],
+      "objectPool": ["football pitch", "basketball court", "swimming pool", "school hall"],
+      "answerFormula": "length * width",
+      "answerUnit": "m²",
+      "distractorStrategies": [],
+      "workedSolutionTemplate": "Area = {length} × {width} = {answer} m²."
+    },
+    {
+      "id": "bu-peri-04", "tier": "builder", "concept": "perimeter", "type": "numeric_input",
+      "templateText": "A rectangle has sides of {length} cm and {width} cm. What is its perimeter?",
+      "paramRanges": { "length": { "min": 7, "max": 18 }, "width": { "min": 4, "max": 14 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "2 * (length + width)",
+      "answerUnit": "cm",
+      "distractorStrategies": [],
+      "workedSolutionTemplate": "Perimeter = 2 × (l + w) = 2 × ({length} + {width}) = {answer} cm."
+    },
+    {
+      "id": "bu-area-06", "tier": "builder", "concept": "area", "type": "multiple_choice",
+      "templateText": "A rectangle has an area of {area} m². If the width is {width} m, what is the length?",
+      "paramRanges": { "length": { "min": 4, "max": 14 }, "width": { "min": 3, "max": 10 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "length",
+      "answerUnit": "m",
+      "distractorStrategies": ["off_by_two", "half_answer"],
+      "workedSolutionTemplate": "A = l × w → l = A ÷ w = {area} ÷ {width} = {answer} m.",
+      "derivedParams": { "area": "length * width" }
+    },
+    {
+      "id": "bu-peri-05", "tier": "builder", "concept": "perimeter", "type": "multiple_choice",
+      "templateText": "{character} runs {laps} laps around a rectangular track that is {length} m by {width} m. How far does {character} run in total?",
+      "paramRanges": { "length": { "min": 8, "max": 20 }, "width": { "min": 4, "max": 10 }, "laps": { "min": 2, "max": 5 } },
+      "characterPool": ["Ahmed", "Mike", "John", "Diego", "Kwame"],
+      "objectPool": [],
+      "answerFormula": "laps * 2 * (length + width)",
+      "answerUnit": "m",
+      "distractorStrategies": ["forget_laps", "area_confusion"],
+      "workedSolutionTemplate": "One lap = perimeter = 2 × ({length} + {width}) = {perim} m. {laps} laps = {laps} × {perim} = {answer} m."
+    },
+    {
+      "id": "ar-disc-01", "tier": "architect", "concept": "discrimination", "type": "multiple_choice",
+      "templateText": "{character} is buying {material} for a {object}. {material} is sold by the square metre. Which measurement does {character} need — area or perimeter?",
+      "paramRanges": {},
+      "characterPool": ["Sarah", "Priya", "Fatima", "Emma", "Aisha"],
+      "objectPool": [],
+      "materialPool": [
+        { "material": "carpet", "object": "bedroom floor", "answer": "area" },
+        { "material": "paint", "object": "wall", "answer": "area" },
+        { "material": "fencing", "object": "garden", "answer": "perimeter" },
+        { "material": "skirting board", "object": "room", "answer": "perimeter" },
+        { "material": "turf", "object": "football pitch", "answer": "area" }
+      ],
+      "answerFormula": "material_answer",
+      "answerUnit": "",
+      "distractorStrategies": ["swap_concept"],
+      "workedSolutionTemplate": "We need {answer} because {material} covers a 2D surface area / goes around the edge."
+    },
+    {
+      "id": "ar-area-01", "tier": "architect", "concept": "area", "type": "multiple_choice",
+      "templateText": "A rectangular {object} is {length} cm long and {width} cm wide. What is its area in cm²?",
+      "paramRanges": { "length": { "min": 10, "max": 50 }, "width": { "min": 5, "max": 30 } },
+      "characterPool": [], "objectPool": ["swimming pool", "tennis court", "warehouse floor", "football pitch"],
+      "answerFormula": "length * width",
+      "answerUnit": "cm²",
+      "distractorStrategies": ["perimeter_confusion", "off_by_ten", "double_one_side"],
+      "workedSolutionTemplate": "Area = l × w = {length} × {width} = {answer} cm²."
+    },
+    {
+      "id": "ar-peri-01", "tier": "architect", "concept": "perimeter", "type": "numeric_input",
+      "templateText": "A rectangular field is {length} m long and {width} m wide. What is its perimeter in metres?",
+      "paramRanges": { "length": { "min": 15, "max": 50 }, "width": { "min": 8, "max": 30 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "2 * (length + width)",
+      "answerUnit": "m",
+      "distractorStrategies": [],
+      "workedSolutionTemplate": "P = 2 × (l + w) = 2 × ({length} + {width}) = {answer} m."
+    },
+    {
+      "id": "ar-miss-01", "tier": "architect", "concept": "area", "type": "multiple_choice",
+      "templateText": "A rectangle has an area of {area} cm². One side is {length} cm. What is the other side?",
+      "paramRanges": { "length": { "min": 5, "max": 25 }, "width": { "min": 4, "max": 20 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "width",
+      "answerUnit": "cm",
+      "distractorStrategies": ["off_by_five", "double_answer"],
+      "workedSolutionTemplate": "A = l × w → w = A ÷ l = {area} ÷ {length} = {answer} cm.",
+      "derivedParams": { "area": "length * width" }
+    },
+    {
+      "id": "ar-disc-02", "tier": "architect", "concept": "discrimination", "type": "multiple_choice",
+      "templateText": "{character} has a rectangular room that is {length} m by {width} m. They want to: (a) buy carpet for the floor and (b) put a border along the ceiling. Calculate both values.",
+      "paramRanges": { "length": { "min": 4, "max": 20 }, "width": { "min": 3, "max": 12 } },
+      "characterPool": ["Noah", "Liu Wei", "Min-jun", "Elena", "Sofia"],
+      "objectPool": [],
+      "answerFormula": "area_and_perimeter",
+      "answerUnit": "",
+      "distractorStrategies": [],
+      "workedSolutionTemplate": "Carpet (area) = {length} × {width} = {area} m². Border (perimeter) = 2 × ({length}+{width}) = {perimeter} m."
+    },
+    {
+      "id": "ar-area-02", "tier": "architect", "concept": "area", "type": "numeric_input",
+      "templateText": "{character} is painting a rectangular wall that is {length} m long and {width} m tall. Each litre of paint covers 5 m². How many litres are needed?",
+      "paramRanges": { "length": { "min": 4, "max": 20 }, "width": { "min": 3, "max": 10 } },
+      "characterPool": ["Priya", "Sofia", "Elena", "Aisha", "Diego"],
+      "objectPool": [],
+      "answerFormula": "Math.ceil((length * width) / 5)",
+      "answerUnit": "litres",
+      "distractorStrategies": [],
+      "workedSolutionTemplate": "Wall area = {length} × {width} = {wallArea} m². Litres needed = {wallArea} ÷ 5 = {answer} litres (rounded up)."
+    },
+    {
+      "id": "ar-peri-02", "tier": "architect", "concept": "perimeter", "type": "multiple_choice",
+      "templateText": "A square room has a perimeter of {perimeter} m. {character} wants to put a carpet that covers the whole floor. What area of carpet is needed?",
+      "paramRanges": { "side": { "min": 4, "max": 15 } },
+      "characterPool": ["Noah", "Min-jun", "Mike", "Emma", "Kwame"],
+      "objectPool": [],
+      "answerFormula": "side * side",
+      "answerUnit": "m²",
+      "distractorStrategies": ["use_perimeter_as_area", "half_perimeter"],
+      "workedSolutionTemplate": "Perimeter = 4 × side → side = {perimeter} ÷ 4 = {side} m. Area = {side} × {side} = {answer} m².",
+      "derivedParams": { "perimeter": "4 * side" }
+    },
+    {
+      "id": "ar-miss-02", "tier": "architect", "concept": "perimeter", "type": "multiple_choice",
+      "templateText": "A rectangle has a perimeter of {perimeter} cm. Its length is twice its width. What are the dimensions?",
+      "paramRanges": { "width": { "min": 4, "max": 20 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "width",
+      "answerUnit": "cm (width)",
+      "distractorStrategies": ["off_by_two", "swap_dimensions"],
+      "workedSolutionTemplate": "Let width = w. Length = 2w. P = 2×(2w+w) = 6w = {perimeter} → w = {answer} cm, length = {length} cm.",
+      "derivedParams": { "perimeter": "6 * width", "length": "2 * width" }
+    },
+    {
+      "id": "ar-area-03", "tier": "architect", "concept": "area", "type": "true_false",
+      "templateText": "A rectangle with length {length} m and width {width} m has the same area as a square with side {squareSide} m.",
+      "paramRanges": { "length": { "min": 4, "max": 25 }, "width": { "min": 3, "max": 20 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "length * width === squareSide * squareSide",
+      "answerUnit": "",
+      "distractorStrategies": [],
+      "workedSolutionTemplate": "Rectangle area = {length}×{width} = {rectArea}. Square area = {squareSide}² = {sqArea}. {truthValue}."
+    },
+    {
+      "id": "ma-comp-01", "tier": "master", "concept": "composite", "type": "multiple_choice",
+      "templateText": "An L-shaped figure can be split into two rectangles: one {l1}×{w1} and another {l2}×{w2}. What is the total area?",
+      "paramRanges": { "l1": { "min": 3, "max": 12 }, "w1": { "min": 2, "max": 8 }, "l2": { "min": 2, "max": 10 }, "w2": { "min": 2, "max": 7 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "l1 * w1 + l2 * w2",
+      "answerUnit": "square units",
+      "distractorStrategies": ["forget_second_rect", "add_all_sides"],
+      "workedSolutionTemplate": "Area 1 = {l1} × {w1} = {area1}. Area 2 = {l2} × {w2} = {area2}. Total = {area1} + {area2} = {answer} square units."
+    },
+    {
+      "id": "ma-comp-02", "tier": "master", "concept": "composite", "type": "numeric_input",
+      "templateText": "{character}'s {object} is L-shaped. It can be split into a {l1}m × {w1}m rectangle and a {l2}m × {w2}m rectangle. What is the total area?",
+      "paramRanges": { "l1": { "min": 4, "max": 15 }, "w1": { "min": 3, "max": 10 }, "l2": { "min": 3, "max": 12 }, "w2": { "min": 2, "max": 8 } },
+      "characterPool": ["Liu Wei", "Noah", "Min-jun", "Emma", "Mike"],
+      "objectPool": ["bedroom", "office", "studio", "playroom", "classroom"],
+      "answerFormula": "l1 * w1 + l2 * w2",
+      "answerUnit": "m²",
+      "distractorStrategies": [],
+      "workedSolutionTemplate": "Total area = ({l1}×{w1}) + ({l2}×{w2}) = {area1} + {area2} = {answer} m²."
+    },
+    {
+      "id": "ma-unit-01", "tier": "master", "concept": "area", "type": "multiple_choice",
+      "templateText": "A rectangle is {length} m long and {width} m wide. What is its area in cm²? (1 m = 100 cm)",
+      "paramRanges": { "length": { "min": 2, "max": 8 }, "width": { "min": 1, "max": 5 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "length * width * 10000",
+      "answerUnit": "cm²",
+      "distractorStrategies": ["forget_conversion", "wrong_conversion"],
+      "workedSolutionTemplate": "Length = {length} m = {lengthCm} cm. Width = {width} m = {widthCm} cm. Area = {lengthCm} × {widthCm} = {answer} cm²."
+    },
+    {
+      "id": "ma-unit-02", "tier": "master", "concept": "perimeter", "type": "multiple_choice",
+      "templateText": "A rectangular room is {length} m long and {width} m wide. What is the perimeter in cm?",
+      "paramRanges": { "length": { "min": 3, "max": 10 }, "width": { "min": 2, "max": 7 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "2 * (length + width) * 100",
+      "answerUnit": "cm",
+      "distractorStrategies": ["forget_conversion", "wrong_conversion"],
+      "workedSolutionTemplate": "P = 2×(l+w) = 2×({length}+{width}) = {perimM} m = {answer} cm."
+    },
+    {
+      "id": "ma-disc-01", "tier": "master", "concept": "discrimination", "type": "multiple_choice",
+      "templateText": "{character} has a rectangular plot that is {length} m by {width} m. It costs £{areaRate}/m² to turf and £{periRate}/m to fence. What is the total cost?",
+      "paramRanges": { "length": { "min": 5, "max": 20 }, "width": { "min": 4, "max": 15 }, "areaRate": { "min": 2, "max": 8 }, "periRate": { "min": 3, "max": 10 } },
+      "characterPool": ["John", "Ahmed", "Noah", "Kwame", "Mike"],
+      "objectPool": [],
+      "answerFormula": "length * width * areaRate + 2 * (length + width) * periRate",
+      "answerUnit": "£",
+      "distractorStrategies": ["swap_rates", "forget_one_cost"],
+      "workedSolutionTemplate": "Turf cost = {length}×{width}×{areaRate} = £{turfCost}. Fence cost = 2×({length}+{width})×{periRate} = £{fenceCost}. Total = £{answer}."
+    },
+    {
+      "id": "ma-comp-03", "tier": "master", "concept": "composite", "type": "multiple_choice",
+      "templateText": "A T-shaped playground is made of two overlapping rectangles: one {l1}×{w1} and one {l2}×{w2}. There is no overlap. What is the total area?",
+      "paramRanges": { "l1": { "min": 5, "max": 15 }, "w1": { "min": 3, "max": 8 }, "l2": { "min": 4, "max": 12 }, "w2": { "min": 2, "max": 6 } },
+      "characterPool": [], "objectPool": [],
+      "answerFormula": "l1 * w1 + l2 * w2",
+      "answerUnit": "square units",
+      "distractorStrategies": ["include_overlap", "only_one_rect"],
+      "workedSolutionTemplate": "Area = ({l1}×{w1}) + ({l2}×{w2}) = {area1} + {area2} = {answer} square units."
+    },
+    {
+      "id": "ma-miss-01", "tier": "master", "concept": "area", "type": "multiple_choice",
+      "templateText": "A rectangular field has an area of {area} m². The length is {length} m. {character} says the width is {wrongWidth} m. Is {character} correct?",
+      "paramRanges": { "length": { "min": 5, "max": 25 }, "width": { "min": 4, "max": 20 } },
+      "characterPool": ["Priya", "Noah", "Sarah", "Ahmed", "Emma"],
+      "objectPool": [],
+      "answerFormula": "wrong_check",
+      "answerUnit": "",
+      "distractorStrategies": ["almost_correct"],
+      "workedSolutionTemplate": "Width = {area} ÷ {length} = {correctWidth} m. {character} said {wrongWidth} m — that is {truthValue}.",
+      "derivedParams": { "area": "length * width" }
+    }
+  ]
+}

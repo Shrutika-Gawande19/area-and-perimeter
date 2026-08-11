@@ -1,0 +1,120 @@
+.story-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-8);
+}
+
+/* Header */
+.story-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.story-card-avatar {
+  flex-shrink: 0;
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  border: 2px solid;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.05);
+}
+
+.story-card-emoji {
+  font-size: 2rem;
+  display: block;
+}
+
+.story-card-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.story-card-scene-num {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.story-card-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.story-card-setting {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.story-card-concept-chip {
+  flex-shrink: 0;
+}
+
+/* Illustration */
+.story-card-illustration {
+  text-align: center;
+  padding: var(--space-6);
+  background: rgba(255,255,255,0.03);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.story-card-illus-emoji {
+  font-size: 3.5rem;
+  display: inline-block;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+/* Body */
+.story-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.story-card-problem {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.story-card-question-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: rgba(255, 193, 7, 0.08);
+  border: 1px solid rgba(255, 193, 7, 0.2);
+  border-radius: var(--radius-md);
+}
+
+.story-card-question-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+
+.story-card-question {
+  font-size: var(--font-size-base);
+  color: var(--gold-light);
+  font-weight: 700;
+  font-family: var(--font-display);
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .story-card { padding: var(--space-6); }
+  .story-card-header { flex-direction: column; align-items: flex-start; }
+  .story-card-title { font-size: var(--font-size-xl); }
+  .story-card-avatar { width: 56px; height: 56px; }
+}

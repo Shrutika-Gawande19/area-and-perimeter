@@ -1,0 +1,65 @@
+[
+  {
+    "id": "badge-perimeter-pro",
+    "name": "Perimeter Pro",
+    "emoji": "🚶‍♂️",
+    "description": "Answered 10 perimeter questions correctly",
+    "condition": "perimeterCorrect >= 10",
+    "color": "#ffc107",
+    "rarity": "common"
+  },
+  {
+    "id": "badge-area-ace",
+    "name": "Area Ace",
+    "emoji": "🟦",
+    "description": "Answered 10 area questions correctly",
+    "condition": "areaCorrect >= 10",
+    "color": "#4caf50",
+    "rarity": "common"
+  },
+  {
+    "id": "badge-speed-builder",
+    "name": "Speed Builder",
+    "emoji": "⚡",
+    "description": "Got 5 correct answers in a row",
+    "condition": "maxStreak >= 5",
+    "color": "#00bcd4",
+    "rarity": "uncommon"
+  },
+  {
+    "id": "badge-composite-champion",
+    "name": "Composite Champion",
+    "emoji": "🔷",
+    "description": "Correctly solved 3 composite shape problems",
+    "condition": "compositeCorrect >= 3",
+    "color": "#9c27b0",
+    "rarity": "rare"
+  },
+  {
+    "id": "badge-blueprint-master",
+    "name": "Blueprint Master",
+    "emoji": "🏆",
+    "description": "Completed all stages and earned all badges",
+    "condition": "allBadges",
+    "color": "#ff9800",
+    "rarity": "legendary"
+  },
+  {
+    "id": "badge-formula-fan",
+    "name": "Formula Fan",
+    "emoji": "📐",
+    "description": "Completed all simulations",
+    "condition": "simulationsCompleted >= 3",
+    "color": "#e91e63",
+    "rarity": "uncommon"
+  },
+  {
+    "id": "badge-first-build",
+    "name": "First Build",
+    "emoji": "🏗️",
+    "description": "Answered your first question correctly",
+    "condition": "totalCorrect >= 1",
+    "color": "#607d8b",
+    "rarity": "starter"
+  }
+]

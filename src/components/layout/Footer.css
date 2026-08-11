@@ -1,0 +1,64 @@
+.site-footer {
+  background: rgba(10, 10, 46, 0.9);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: var(--space-12) var(--space-6);
+  margin-top: var(--space-20);
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  align-items: center;
+  text-align: center;
+}
+
+.footer-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-sm);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.footer-sep { color: rgba(255,255,255,0.2); }
+.footer-link { color: var(--text-secondary); transition: var(--transition); }
+.footer-link:hover { color: var(--gold); }
+.footer-current { color: var(--text-muted); }
+
+.footer-related {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+}
+.footer-related-label { color: var(--text-muted); font-weight: 600; }
+.footer-related-link {
+  color: var(--teal-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: var(--transition);
+}
+.footer-related-link:hover { color: var(--gold); }
+
+.footer-meta { width: 100%; }
+.footer-lesson-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.footer-syllabus {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.footer-copy {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}

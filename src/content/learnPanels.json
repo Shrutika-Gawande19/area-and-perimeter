@@ -1,0 +1,90 @@
+{
+  "perimeter": {
+    "stage": "learnPerimeter",
+    "title": "What is Perimeter?",
+    "emoji": "🚶",
+    "tagline": "The distance all the way around a shape",
+    "definition": "Perimeter is the total length of all the sides of a shape added together. Imagine walking along the border of a field — the total distance you walk is the perimeter!",
+    "funFact": "The word 'perimeter' comes from Greek: 'peri' means around, and 'metron' means measure.",
+    "keyPoints": [
+      "Perimeter measures the distance AROUND a shape",
+      "You add all the side lengths together",
+      "Perimeter is measured in units like cm, m, inches, or feet",
+      "For a rectangle: P = length + width + length + width = 2 × (length + width)"
+    ],
+    "formula": "P = 2 × (l + w)",
+    "formulaWords": "Perimeter = 2 × (length + width)",
+    "simInstruction": "Click on each side of the rectangle to 'walk' around it. Watch the total perimeter add up as you go!",
+    "microCheck": {
+      "question": "A rectangle has a length of 5 cm and a width of 3 cm. What is its perimeter?",
+      "answer": 16,
+      "unit": "cm",
+      "hint": "Add all four sides: 5 + 3 + 5 + 3 = ?"
+    }
+  },
+  "area": {
+    "stage": "learnArea",
+    "title": "What is Area?",
+    "emoji": "🟦",
+    "tagline": "The space inside a shape",
+    "definition": "Area is the amount of space inside a 2D shape. We measure it in square units. Imagine covering a floor with square tiles — the number of tiles you need is the area!",
+    "funFact": "When measuring area, we always use square units: cm², m², in², or ft².",
+    "keyPoints": [
+      "Area measures the SPACE INSIDE a shape",
+      "You count how many unit squares fit inside",
+      "Area is measured in square units (cm², m²)",
+      "For a rectangle: A = length × width"
+    ],
+    "formula": "A = l × w",
+    "formulaWords": "Area = length × width",
+    "simInstruction": "Click each unit square inside the rectangle to 'tile' the floor. Count all the squares to find the area!",
+    "microCheck": {
+      "question": "A rectangle is 4 units long and 3 units wide. What is its area?",
+      "answer": 12,
+      "unit": "square units",
+      "hint": "Count the unit squares inside, or multiply: 4 × 3 = ?"
+    }
+  },
+  "formulas": {
+    "stage": "learnFormulas",
+    "title": "The Formulas",
+    "emoji": "📐",
+    "tagline": "Shortcuts that always work!",
+    "definition": "Now that you understand what area and perimeter mean, here are the formulas — quick ways to calculate them for any rectangle without counting every square or walking every side!",
+    "cards": [
+      {
+        "concept": "area",
+        "title": "Area of a Rectangle",
+        "formula": "A = l × w",
+        "description": "Multiply the length by the width to get the area in square units.",
+        "example": { "l": 6, "w": 4, "result": 24, "unit": "cm²" },
+        "color": "#4caf50"
+      },
+      {
+        "concept": "perimeter",
+        "title": "Perimeter of a Rectangle",
+        "formula": "P = 2 × (l + w)",
+        "description": "Add the length and width, then double it to get the total perimeter.",
+        "example": { "l": 6, "w": 4, "result": 20, "unit": "cm" },
+        "color": "#ffc107"
+      }
+    ],
+    "squareNote": "For a SQUARE, length = width = side (s). So: Area = s² and Perimeter = 4 × s",
+    "simInstruction": "Drag the handles to change the rectangle's size. Watch both Area and Perimeter update instantly — see how the formulas work live!"
+  },
+  "composite": {
+    "stage": "learnComposite",
+    "title": "Composite Shapes",
+    "emoji": "🔷",
+    "tagline": "Split and conquer!",
+    "definition": "Some shapes are not simple rectangles — they're L-shapes, T-shapes, or other combinations. To find their area, we SPLIT them into smaller rectangles, find each area, then add them all up!",
+    "keyPoints": [
+      "Composite shapes are made of 2 or more rectangles",
+      "Split the shape into separate rectangles",
+      "Calculate the area of each rectangle",
+      "Add all the areas together for the total area"
+    ],
+    "simInstruction": "Draw a line to split the L-shaped room into two rectangles. Then calculate each rectangle's area and add them together!",
+    "stretchLabel": "⭐ Stretch Challenge"
+  }
+}
