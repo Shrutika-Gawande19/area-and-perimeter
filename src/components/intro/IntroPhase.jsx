@@ -18,6 +18,7 @@ const FLOATING_SYMBOLS = [
 
 export default function IntroPhase({ onStart, voiceEnabled, setVoiceEnabled }) {
   const [symbols, setSymbols] = useState([]);
+  const [audioStarted, setAudioStarted] = useState(false);
 
   useEffect(() => {
     const generated = FLOATING_SYMBOLS.map((sym, i) => ({
@@ -33,12 +34,18 @@ export default function IntroPhase({ onStart, voiceEnabled, setVoiceEnabled }) {
   }, []);
 
   useEffect(() => {
+    // Stop any previous narration on mount / unmount; audio now starts only on user click.
+    stopNarration();
+    return () => stopNarration();
+  }, []);
+
+  const handlePlayAudio = () => {
     stopNarration();
     if (voiceEnabled) {
       narrate(introNarration(), true);
     }
-    return () => stopNarration();
-  }, [voiceEnabled]);
+    setAudioStarted(true);
+  };
 
   const handleStart = () => {
     stopNarration();
@@ -115,14 +122,27 @@ export default function IntroPhase({ onStart, voiceEnabled, setVoiceEnabled }) {
         </div>
       </div>
 
-      {/* CTA Button */}
-      <button
-        id="intro-begin-btn"
-        className="intro-begin-btn"
-        onClick={handleStart}
-      >
-        🚀 &nbsp;Begin Your Journey!
-      </button>
+      {/* CTA Buttons */}
+      <div className="intro-cta-row">
+        {!audioStarted && (
+          <button
+            id="intro-start-btn"
+            className="intro-begin-btn intro-start-btn"
+            onClick={handlePlayAudio}
+          >
+            ▶ &nbsp;Start
+          </button>
+        )}
+        {audioStarted && (
+          <button
+            id="intro-begin-btn"
+            className="intro-begin-btn intro-journey-btn"
+            onClick={handleStart}
+          >
+            🚀 &nbsp;Begin Your Journey!
+          </button>
+        )}
+      </div>
 
       {/* Feature cards */}
       <div className="intro-feature-cards">

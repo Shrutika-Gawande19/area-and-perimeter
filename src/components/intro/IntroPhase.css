@@ -222,6 +222,14 @@
 }
 
 /* ── Begin Button ── */
+.intro-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  animation: fadeInUp 0.5s ease 0.4s both;
+}
+
 .intro-begin-btn {
   display: inline-flex;
   align-items: center;
@@ -239,8 +247,35 @@
   box-shadow: 0 6px 24px rgba(255, 193, 7, 0.45);
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
               box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  animation: fadeInUp 0.5s ease 0.4s both;
-  min-width: 240px;
+  min-width: 200px;
+}
+
+/* Start button — coral/orange tone */
+.intro-start-btn {
+  background: linear-gradient(135deg, #ff7043, #e64a19);
+  color: #ffffff;
+  box-shadow: 0 6px 24px rgba(255, 112, 67, 0.5);
+}
+
+.intro-start-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 32px rgba(255, 112, 67, 0.7);
+}
+
+/* Begin Your Journey button — slides in from the right */
+.intro-journey-btn {
+  animation: slideInRight 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
 }
 
 .intro-begin-btn:hover {
